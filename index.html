@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Penentu Nilai Huruf</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-image: url("images.jpeg");
+            background-size: 150%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container{
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,.2);
+            width:350px;
+            text-align:center;
+        }
+
+        input{
+            width:90%;
+            padding:10px;
+            margin:10px;
+            font-size:16px;
+        }
+
+        button{
+            padding:10px 20px;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        #hasil{
+            margin-top:20px;
+            font-size:22px;
+            font-weight:bold;
+            color:red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Program Penentu Nilai Huruf</h2>
+
+    <input type="number" id="nilai" placeholder="Masukkan nilai (0-100)">
+
+    <br>
+
+    <button onclick="cekNilai()">Tampilkan Nilai Huruf</button>
+
+    <p id="hasil"></p>
+</div>
+
+<script>
+function cekNilai(){
+
+    let nilai = Number(document.getElementById("nilai").value);
+
+    let huruf = "";
+
+    if(nilai >= 85){
+        huruf = "A";
+    }else if(nilai >= 75){
+        huruf = "B";
+    }else if(nilai >= 60){
+        huruf = "C";
+    }else{
+        huruf = "E";
+    }
+
+    document.getElementById("hasil").innerHTML =
+        "Nilai Huruf Anda: " + huruf;
+}
+</script>
+
+</body>
+</html>
